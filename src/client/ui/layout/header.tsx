@@ -65,8 +65,8 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
         px={{ base: 3, sm: 4, md: 8 }}
         boxShadow="sm"
       >
-        <Flex w="full" minW={0} justify="space-between" align="center">
-          <Heading as="h1" size="lg" minW={0} whiteSpace="nowrap">
+        <Flex w="full" minW={0} justify="space-between" align="center" gap={2}>
+          <Heading as="h1" size={{ base: 'md', sm: 'lg' }} minW={0} whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis">
             <Link to={logoTo}>
               <FormattedMessage id="app.name" />
             </Link>
@@ -83,7 +83,6 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
             gap={{ base: 0, sm: 1 }}
             flexShrink={0}
             whiteSpace="nowrap"
-            pr={{ base: '56px', md: 0 }}
             display={{ base: 'flex', md: 'none' }}
           >
             <LanguageSwitcher />
@@ -94,12 +93,6 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
               size="lg"
               minH="44px"
               minW="44px"
-              maxW="calc(100vw - 2rem)"
-              position={{ base: 'fixed', md: 'static' }}
-              top={{ base: '1rem', md: 'auto' }}
-              right={{ base: '1rem', md: 'auto' }}
-              zIndex={{ base: 1100, md: 'auto' }}
-              borderRadius="full"
               onClick={() => { setMobileOpen(!mobileOpen); }}
             >
               {mobileOpen ? <LuX /> : <LuMenu />}
@@ -112,15 +105,6 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
             align="stretch"
             pt={4}
             gap={1}
-            position={{ base: 'fixed', md: 'static' }}
-            top={{ base: '4.5rem', md: 'auto' }}
-            right={{ base: '1rem', md: 'auto' }}
-            maxW="calc(100vw - 2rem)"
-            zIndex={{ base: 1099, md: 'auto' }}
-            bg={{ base: isDark ? 'gray.800' : 'white', md: 'transparent' }}
-            boxShadow={{ base: 'md', md: 'none' }}
-            borderRadius={{ base: 'md', md: 'none' }}
-            p={{ base: 4, md: 0 }}
             display={{ base: 'flex', md: 'none' }}
           >
             <NavLinks items={navItems} onClose={() => { setMobileOpen(false); }} />
