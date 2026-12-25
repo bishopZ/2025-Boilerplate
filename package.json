@@ -19,7 +19,7 @@
     "check:i18n": "node ./scripts/check-i18n-keys.mjs",
     "preview": "vite preview",
     "start": "NODE_ENV=production tsx src/server/main.ts",
-    "type-check": "tsc --noEmit",
+    "type-check": "tsc -b --noEmit",
     "test": "npm run lint && npm run type-check && npm run test:unit && npm run test:e2e",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",

@@ -89,7 +89,7 @@ Unit tests run with `npm run test:unit` and require no dev server. E2E tests run
 
 ## GitHub Actions CI
 
-Pull requests and pushes to `main` run **CI** (`.github/workflows/ci.yml`): ESLint, TypeScript `tsc --noEmit`, and Playwright E2E (server starts automatically via `webServer`). The workflow uses committed [`.github/ci.env`](.github/ci.env) (non-production placeholders) so no repository secrets are required for the default pipeline.
+Pull requests and pushes to `main` run **CI** (`.github/workflows/ci.yml`): ESLint, TypeScript `tsc -b --noEmit`, and Playwright E2E (server starts automatically via `webServer`). The workflow uses committed [`.github/ci.env`](.github/ci.env) (non-production placeholders) so no repository secrets are required for the default pipeline.
 
 ### Configuration on github.com
 

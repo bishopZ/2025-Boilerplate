@@ -22,11 +22,11 @@ const bytesToBase64 = (bytes: Uint8Array): string => {
   return btoa(String.fromCharCode(...bytes));
 };
 
-const base64ToBytes = (value: string): Uint8Array => {
+const base64ToBytes = (value: string): Uint8Array<ArrayBuffer> => {
   return Uint8Array.from(atob(value), (char) => char.charCodeAt(0));
 };
 
-const deriveAesKey = async (secret: string, salt: Uint8Array): Promise<CryptoKey> => {
+const deriveAesKey = async (secret: string, salt: Uint8Array<ArrayBuffer>): Promise<CryptoKey> => {
   const subtle = getSubtleCrypto();
   const keyMaterial = await subtle.importKey(
     'raw',

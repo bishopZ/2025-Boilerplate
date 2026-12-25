@@ -15,7 +15,8 @@ Starts the development server with hot module reloading.
 **When to use:** Day-to-day development
 
 ### `npm run type-check`
-Runs TypeScript compiler in check mode without emitting files.
+Runs `tsc -b --noEmit`: the TypeScript compiler in check mode, without emitting files.
+- `-b` is required: the root `tsconfig.json` only references `tsconfig.app.json` and `tsconfig.node.json`, and plain `tsc --noEmit` would check no files
 - Validates all TypeScript types
 - Checks for type errors across the entire codebase
 - Does not generate any output files

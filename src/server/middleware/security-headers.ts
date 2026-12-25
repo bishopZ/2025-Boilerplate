@@ -1,7 +1,9 @@
-import helmet from 'helmet';
+import helmet, { type HelmetOptions } from 'helmet';
 import type { RequestHandler, Application } from 'express';
 
 const isProduction = process.env.NODE_ENV === 'production';
+
+type CspOptions = Exclude<HelmetOptions['contentSecurityPolicy'], boolean | undefined>;
 
 /**
  * Content Security Policy for a Vite/React SPA using Chakra UI (Emotion CSS-in-JS).
@@ -22,7 +24,7 @@ const isProduction = process.env.NODE_ENV === 'production';
  * - frame-ancestors 'none' takes precedence over X-Frame-Options for browsers that
  *   support CSP level 2+; X-Frame-Options is kept for older browser coverage.
  */
-const cspDirectives: helmet.ContentSecurityPolicyOptions['directives'] = {
+const cspDirectives: CspOptions['directives'] = {
   defaultSrc: ['\'self\''],
   scriptSrc: isProduction
     ? ['\'self\'', '\'inline-speculation-rules\'']

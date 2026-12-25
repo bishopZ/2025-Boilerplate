@@ -87,7 +87,7 @@ When adding or changing a feature, check all affected surfaces before opening a 
 - Node.js 24+ is required. The VM uses nvm; run `source ~/.nvm/nvm.sh && nvm use 24` before any npm command if not already active.
 - The `.env` file uses Node's `--env-file` flag (via `nodemon`), which does **not** strip quotes from values. Do not wrap `.env` values in quotes — they become part of the literal value.
 - `cp .envTemplate .env` is sufficient to start the server; the template ships with working local-dev defaults for `SESSION_SECRET` and `LOCAL_STORAGE_KEY`.
-- `npm run build` (`tsc -b && vite build`) has a pre-existing type error in `src/client/utilities/encryption.ts` related to `Uint8Array`/`BufferSource` under TypeScript 5.9. `npm run type-check` (`tsc --noEmit`) passes cleanly; use that for validation instead of `npm run build`.
+- `npm run type-check` (`tsc -b --noEmit`) checks `tsconfig.app.json` and `tsconfig.node.json`, the same configs `npm run build` checks. Keep the `-b`: the root `tsconfig.json` lists no files, so plain `tsc --noEmit` checks nothing and always passes.
 - The `accessibility/skip-link.spec.ts` Playwright test exercises focus behavior which works correctly in the Chromium headless shell used by Playwright.
 - `npm run test:e2e` uses Playwright's `webServer` to start the dev server automatically. Unset any `SESSION_SECRET` or `LOCAL_STORAGE_KEY` shell variables before running tests to avoid env pollution — the server reads from `.env` via `--env-file`.
 - The login API endpoint is `/login/password` (form-based) or `POST /api/session` (REST-style). Both require a CSRF token from the `csrf-token` cookie.

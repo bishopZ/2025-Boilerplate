@@ -21,13 +21,26 @@ export default defineConfig({
     },
 
     // Only scan src/ for unit tests — exclude Playwright spec files in playwright/.
-    include: ['src/**/*.test.ts'],
-
-    // Run server tests in a real Node environment;
-    // run client tests in a simulated browser environment.
-    environmentMatchGlobs: [
-      ['src/server/**', 'node'],
-      ['src/client/**', 'happy-dom'],
+    // Run client tests in a simulated browser environment;
+    // run everything else in a real Node environment.
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'client',
+          include: ['src/client/**/*.test.ts'],
+          environment: 'happy-dom',
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'server',
+          include: ['src/**/*.test.ts'],
+          exclude: ['src/client/**'],
+          environment: 'node',
+        },
+      },
     ],
 
     // Isolate modules between test files so module-level state

@@ -24,7 +24,7 @@ Use this skill when a task asks to move continuous integration off GitHub-specif
 | Check     | Command              | Notes |
 | --------- | -------------------- | ----- |
 | Lint      | `npm run lint`       | Node **24.x**, `npm ci` |
-| Typecheck | `npm run type-check` | `tsc --noEmit` |
+| Typecheck | `npm run type-check` | `tsc -b --noEmit` |
 | E2E       | `npm run test:e2e`   | Install Playwright browsers (`npx playwright install --with-deps chromium`), copy committed CI env → `.env`, run Playwright (`webServer` handles server lifecycle automatically) |
 
 **Env file:** If the repository uses **`.github/ci.env`**, relocate it to a **vendor-neutral** path as part of migration (recommended: **`ci/ci.env`**) and reference that path from `.gitlab-ci.yml`. Update any remaining docs that linked to `.github/ci.env`.

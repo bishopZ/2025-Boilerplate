@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `npm run type-check` now runs `tsc -b --noEmit`. It previously checked no files, because the root `tsconfig.json` only holds project references, so it always passed, locally and in CI.
+- Fixed the type errors this had hidden in `encryption.ts` and `security-headers.ts` (types only, no behavior change); these also broke `npm run build`.
+- Client unit tests run in `happy-dom` again: replaced `environmentMatchGlobs`, which Vitest 4 ignores, with `test.projects` in `vitest.config.ts`.
+
 ### Security
 
 
