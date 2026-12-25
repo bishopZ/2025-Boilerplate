@@ -55,14 +55,18 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
     <>
       <Box
         as="header"
+        w="full"
+        maxW="100vw"
+        boxSizing="border-box"
+        overflowX="clip"
         bg={isDark ? 'gray.800' : 'gray.100'}
         color={isDark ? 'gray.100' : 'inherit'}
         py={4}
-        px={8}
+        px={{ base: 3, sm: 4, md: 8 }}
         boxShadow="sm"
       >
-        <Flex justify="space-between" align="center">
-          <Heading as="h1" size="lg">
+        <Flex w="full" minW={0} justify="space-between" align="center" gap={2}>
+          <Heading as="h1" size={{ base: 'md', sm: 'lg' }} minW={0} whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis">
             <Link to={logoTo}>
               <FormattedMessage id="app.name" />
             </Link>
@@ -74,7 +78,13 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
             <ColorModeToggle />
           </Flex>
 
-          <Flex align="center" display={{ base: 'flex', md: 'none' }}>
+          <Flex
+            align="center"
+            gap={{ base: 0, sm: 1 }}
+            flexShrink={0}
+            whiteSpace="nowrap"
+            display={{ base: 'flex', md: 'none' }}
+          >
             <LanguageSwitcher />
             <ColorModeToggle />
             <IconButton
