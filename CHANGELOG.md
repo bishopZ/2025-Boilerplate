@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `npm run type-check` now runs `tsc -b --noEmit`. It previously checked no files, because the root `tsconfig.json` only holds project references, so it always passed, locally and in CI.
 - Fixed the type errors this had hidden in `encryption.ts` and `security-headers.ts` (types only, no behavior change); these also broke `npm run build`.
 - Client unit tests run in `happy-dom` again: replaced `environmentMatchGlobs`, which Vitest 4 ignores, with `test.projects` in `vitest.config.ts`.
+- Mobile header: tighter spacing so the app name, language selector and menu button no longer crowd each other on narrow screens, with a Playwright test for 320–390px in LTR and RTL ([#186](https://github.com/bishopZ/2026-Boilerplate/pull/186), thanks @Alisonpinto). Long app names wrap, and the keyboard focus ring on the app name stays visible.
 
 ### Security
 

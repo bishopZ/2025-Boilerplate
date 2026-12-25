@@ -66,7 +66,7 @@ const Header = ({ variant }: { variant: 'public' | 'private' }) => {
         boxShadow="sm"
       >
         <Flex w="full" minW={0} justify="space-between" align="center" gap={2}>
-          <Heading as="h1" size={{ base: 'md', sm: 'lg' }} minW={0} whiteSpace="nowrap" overflow="hidden" textOverflow="ellipsis">
+          <Heading as="h1" size={{ base: 'md', sm: 'lg' }} minW={0}>
             <Link to={logoTo}>
               <FormattedMessage id="app.name" />
             </Link>
